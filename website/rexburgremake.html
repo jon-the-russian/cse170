@@ -245,7 +245,18 @@ button.go{border:0;cursor:pointer}
   <header class="bar"><h1>Rexburg's Greatest</h1><span>Find something fun near BYU-Idaho</span></header>
 
   <div class="view" id="v-explore">
-    <div class="fbar"><button class="ftoggle" id="ftoggle" aria-expanded="false" aria-controls="fpanel"><span>Filters</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><input type="search" id="q" class="searchbox" placeholder="Search activities" aria-label="Search activities"></div>
+    <section class="home-hero" aria-labelledby="hero-title">
+      <div class="hero-glow hero-glow-one" aria-hidden="true"></div><div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+      <div class="hero-copy"><span class="hero-kicker"><span class="hero-spark" aria-hidden="true">✦</span> YOUR REXBURG ADVENTURE STARTS HERE</span>
+        <h2 id="hero-title">Make today<br><em>an adventure.</em></h2>
+        <p>Find your next favorite place, plan a quick outing, or discover somewhere new just beyond campus.</p>
+        <div class="hero-actions"><a class="hero-primary" href="#activity-browser">Explore activities <span aria-hidden="true">↓</span></a><button class="hero-secondary" type="button" id="hero-map">Explore the map <span aria-hidden="true">↗</span></button></div>
+        <div class="hero-highlights"><span><b>✦</b> Local favorites</span><span><b>⌖</b> Easy to explore</span><span><b>♡</b> Made for your free time</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="hero-image"></div><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-sticker sticker-top"><span>☀</span> Make it a good one</div><div class="hero-sticker sticker-bottom"><span>📍</span> Rexburg, Idaho</div><div class="hero-dot dot-one"></div><div class="hero-dot dot-two"></div></div>
+      <a class="hero-scroll" href="#activity-browser"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+    <div class="fbar" id="activity-browser"><button class="ftoggle" id="ftoggle" aria-expanded="false" aria-controls="fpanel"><span>Filters</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><input type="search" id="q" class="searchbox" placeholder="Search..." aria-label="Search activities"></div>
     <section class="controls" id="fpanel" aria-label="Filters" hidden>
       <div class="row"><span class="lab" style="margin:0">How much time do you have?</span><input id="budget" type="range" min="1" max="12" value="3" aria-label="Hours available"><span class="hrs" id="bl">3 hr</span></div><div class="ticks" aria-hidden="true"><span>1 hr</span><span>6 hr</span><span>12 hr</span></div>
       <div><div class="lab">Getting there</div><div id="modes" class="scroll"></div></div>
@@ -289,13 +300,14 @@ button.go{border:0;cursor:pointer}
     </section>
     <p class="sum" id="sum"></p>
     <main id="list"></main>
+    <section class="place-detail" id="place-detail" aria-live="polite" hidden></section>
     <p class="foot">Distances are straight-line from campus, scaled to road time. Hours and seasons are typical, so confirm before you go.</p>
   </div>
 
   <div class="view" id="v-map" hidden>
     <div class="zoom"><div id="zoom" class="scroll"></div></div>
     <div class="mapbox"><div id="real-map" role="application" aria-label="Interactive map of activities around Rexburg"></div><div class="map-legend" aria-label="Map categories"><h3>Map key</h3><div class="map-legend-list"><div class="map-legend-item"><span class="map-legend-dot" style="background:#2F855A"></span>Outdoors</div><div class="map-legend-item"><span class="map-legend-dot" style="background:#1479A8"></span>Water</div><div class="map-legend-item"><span class="map-legend-dot" style="background:#4C5D9B"></span>Winter</div><div class="map-legend-item"><span class="map-legend-dot" style="background:#C4662D"></span>Town and campus</div><div class="map-legend-item"><span class="map-legend-dot" style="background:#8B5E34"></span>Day trips</div></div></div><svg id="map" viewBox="0 0 520 560" aria-hidden="true"></svg><button type="button" class="recenter" id="recenter" hidden>Recenter</button><div class="zbtns"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div></div>
-    <div class="sheet" id="sheet"></div>
+    <div class="sheet" id="sheet"><div class="map-hint"><span aria-hidden="true">⌖</span><h3>Pick a place to explore</h3><p>Hover over a map pin for a preview, then select it to see the full details here.</p></div></div>
   </div>
 
   <div class="view" id="v-schedule" hidden>
@@ -322,11 +334,11 @@ button.go{border:0;cursor:pointer}
         <h2>Get Together</h2>
         <p class="section-sub">Plan a group outing and copy an invite to send to friends.</p>
         <form class="account-form" id="gt-form">
-          <label>Group or event name<input type="text" id="gt-name" placeholder="Friday night crew" required></label>
+          <label>Group or event name<input type="text" id="gt-name" placeholder="Give it a name..." required></label>
           <label>Activity<select id="gt-act"></select></label>
           <label>Day<select id="gt-day"></select></label>
           <label>Meet-up time<input type="time" id="gt-time" value="18:00" required></label>
-          <label>Note (optional)<textarea id="gt-note" placeholder="Bring a towel, meet at the Crossroads parking lot..."></textarea></label>
+          <label>Note (optional)<textarea id="gt-note" placeholder="..."></textarea></label>
           <button type="submit">Create invite</button>
         </form>
         <div class="invite" id="gt-invite" hidden></div>
@@ -482,12 +494,25 @@ const PHOTOS={
  'Kelly Canyon':'images/places/kelly-canyon.jpg',
  'Upper Mesa Falls':'images/places/upper-mesa-falls.jpg',
  'Grand Targhee':'images/places/grand-targhee.jpg',
- 'Yellowstone West Entrance':'images/places/yellowstone-west-entrance.jpg'
+ 'Yellowstone West Entrance':'images/places/yellowstone-west-entrance.jpg',
+ 'Rexburg Nature Park':'https://photos.bringfido.com/attractions/5/9/6/14695/14695_33496.jpg?density=2x&size=slide',
+ 'FatCats Rexburg':'https://s3-media0.fl.yelpcdn.com/bphoto/iIDNfDs3Rf3HVca7hYZz4w/l.jpg',
+ 'Rexburg Re-Escape':'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/71/b4/9a/prison-break.jpg?h=-1&s=1&w=1200',
+ 'The Neutral Zone Ice Rink':'https://byuiscroll.org/wp-content/uploads/2025/09/IMG_016757FEE4EA-1.jpeg',
+ 'Links Indoor Golf':'https://img.youtube.com/vi/yk7joy2XHwI/hqdefault.jpg',
+ 'Heber Hatchets':'https://static.wixstatic.com/media/15577f_f83d1ac9d8ca499ea804940fc4f9ca26~mv2.jpg/v1/fill/w_980%2Ch_1055%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/15577f_f83d1ac9d8ca499ea804940fc4f9ca26~mv2.jpg',
+ 'Museum of Idaho':'https://assets.website-files.com/6038104def2f1f11fae0cdd0/6079adf602234737dfd477ac_6BD23569-9701-4BB2-80B2-5D538CAE79C2_1_105_c.jpeg',
+ 'ARTitorium on Broadway':'https://www.artitoriumonbroadway.org/media/npvhnwcs/artitorium-facade.jpg',
+ 'Idaho Falls River Walk':'https://www.idahofallsidaho.gov/ImageRepository/Document?documentID=2442',
+ 'Harriman State Park':'https://images.squarespace-cdn.com/content/v1/5d76bbeb8c0028596a67de2c/1568651943294-N79B4Z58761IDHOR2258/Harriman-State-Park.jpg?format=1000w',
+ 'Yellowstone Bear World':'https://visitidaho.org/wp-content/uploads/2015/10/Yellowstone-Bear-World-21.jpg',
+ 'Idaho Falls Zoo':'https://d3fphkxyf5o5bm.cloudfront.net/image-resize/format%3Dwebp%2Cw%3D720/QwRY54Li1HMwD7oNfoWkGUX6oxqK6xEGlkryRvUl0w',
+ 'Island Park on Henrys Fork':'https://henrysforkrvpark.com/media/njjdcc0n/dsc_8917.jpg'
 };
 /* ===== END PHOTOS ===== */
 const C={lat:43.8183,lng:-111.7835};
-const CATS={outdoors:['Outdoors','#374151','#E5E7EB','⛰️'],water:['Water','#6B7280','#F3F4F6','💦'],winter:['Winter','#111827','#E5E7EB','⛷️'],town:['Town and campus','#4B5563','#E5E7EB','🎓'],trip:['Day trips','#9CA3AF','#F3F4F6','🦬']};
-const MAP_COLORS={outdoors:'#2F855A',water:'#1479A8',winter:'#4C5D9B',town:'#C4662D',trip:'#8B5E34'};
+const CATS={outdoors:['Outdoors','#374151','#E5E7EB','⛰️'],water:['Water','#6B7280','#F3F4F6','💦'],winter:['Winter','#111827','#E5E7EB','⛷️'],town:['Town and campus','#4B5563','#E5E7EB','🎓'],trip:['Day trips','#9CA3AF','#F3F4F6','🦬'],indoor:['Indoor fun','#7153A6','#EEE9F7','🎳']};
+const MAP_COLORS={outdoors:'#2F855A',water:'#1479A8',winter:'#4C5D9B',town:'#C4662D',trip:'#8B5E34',indoor:'#7153A6'};
 const MODES={walk:'Walk',bike:'Bike',drive:'Drive'};
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const PLACE_SITES={
@@ -505,7 +530,20 @@ const PLACE_SITES={
  'Kelly Canyon':'https://kellycanyonresort.com/',
  'Upper Mesa Falls':'https://visitidaho.org/things-to-do/natural-attractions/mesa-falls/',
  'Grand Targhee':'https://www.grandtarghee.com/',
- 'Yellowstone West Entrance':'https://home.nps.gov/places/000/west-entrance-station.htm'
+ 'Yellowstone West Entrance':'https://home.nps.gov/places/000/west-entrance-station.htm',
+ 'Rexburg Nature Park':'https://www.rexburg.id.gov/o/parksrecreation/page/nature-park',
+ 'FatCats Rexburg':'https://www.fatcatsfun.com/locations/rexburg/',
+ 'Rexburg Re-Escape':'https://www.rexburgre-escape.com/',
+ 'The Neutral Zone Ice Rink':'https://www.rexburg.id.gov/o/parksrecreation/page/riverside-park',
+ 'Links Indoor Golf':'https://www.linksindoor.com/locations',
+ 'Heber Hatchets':'https://heberhatchets.com/',
+ 'Museum of Idaho':'https://museumofidaho.org/',
+ 'ARTitorium on Broadway':'https://www.artitoriumonbroadway.org/about/plan-your-visit/',
+ 'Idaho Falls River Walk':'https://www.idahofallsidaho.gov/Facilities/Facility/Details/River-Walk-69',
+ 'Harriman State Park':'https://parksandrecreation.idaho.gov/state-park/harriman-state-park/',
+ 'Yellowstone Bear World':'https://yellowstonebearworld.com/',
+ 'Idaho Falls Zoo':'https://www.idahofallsidaho.gov/172/Zoo',
+ 'Island Park on Henrys Fork':'https://www.fs.usda.gov/visit/destination/henrys-fork'
 };
 const A=[
 ['Devotional at the BYU-I Center','town',43.8183,-111.7835,'Free',1,[2],[11.5,12.5],null,'Weekly campus devotional. Confirm the schedule at byui.edu.'],
@@ -522,7 +560,20 @@ const A=[
 ['Kelly Canyon','winter',43.6000,-111.6500,'$$',4,null,null,[12,3],'Small ski hill with night skiing and tubing.'],
 ['Upper Mesa Falls','outdoors',44.1750,-111.2630,'$',3,null,[8,19],[5,10],'A 110-foot waterfall on the Henrys Fork with boardwalk overlooks. The road closes with snow.'],
 ['Grand Targhee','winter',43.7880,-110.9590,'$$',8,null,null,null,'Ski and snowboard resort on the Wyoming side of the Tetons, with summer hiking.'],
-['Yellowstone West Entrance','trip',44.6590,-111.0970,'$$',10,null,[6,21],null,'A full-day trip. Entrance fee is charged per vehicle.']
+['Yellowstone West Entrance','trip',44.6590,-111.0970,'$$',10,null,[6,21],null,'A full-day trip. Entrance fee is charged per vehicle.'],
+['Rexburg Nature Park','outdoors',43.8260,-111.7920,'Free',1.5,null,[6,22],null,'A local outdoor hub with walking paths, ponds, a skate park, disc golf, pickleball courts, and playgrounds.'],
+['FatCats Rexburg','indoor',43.8292,-111.7783,'$$',3,null,null,null,'A lively indoor hangout with bowling, movies, arcade games, mini golf, events, and food.'],
+['Rexburg Re-Escape','indoor',43.8261,-111.7882,'$$',1.5,null,null,null,'Solve puzzles with your group in a themed escape room. Reservations and walk-ins are available; check current room details before going.'],
+['The Neutral Zone Ice Rink','indoor',43.8200,-111.7894,'$',2,null,null,null,'A year-round indoor rink for public skating, hockey, and figure skating, with rentals and a cafe. Check the public skate schedule.'],
+['Links Indoor Golf','indoor',43.8215,-111.7795,'$$',1.5,null,null,null,'Play golf or multisport simulator games indoors. A fun weather-proof option near campus.'],
+['Heber Hatchets','indoor',43.8215,-111.7795,'$$',1.5,null,null,null,'Try guided axe throwing and group target games. Check age rules and reserve a lane before visiting.'],
+['Museum of Idaho','indoor',43.4970,-112.0390,'$$',2,null,null,null,'Explore Idaho history, science exhibits, and changing hands-on displays in downtown Idaho Falls.'],
+['ARTitorium on Broadway','indoor',43.4936,-112.0451,'$',2,null,null,null,'Make and explore art through interactive exhibits, digital drawing, and creative play in downtown Idaho Falls.'],
+['Idaho Falls River Walk','outdoors',43.4967,-112.0410,'Free',2,null,[6,22],null,'Walk or bike the Snake River paths, see the falls, and visit parks and gardens along the route. Some bridges are seasonal.'],
+['Harriman State Park','outdoors',44.1600,-111.4500,'$',4,null,null,null,'Explore historic ranch buildings, wildlife, and miles of trails along the Henrys Fork. Check seasonal trail and facility updates.'],
+['Yellowstone Bear World','trip',43.7515,-111.8150,'$$',3,null,null,[4,10],'Drive through a wildlife park south of Rexburg, then visit the petting zoo and rides. Seasonal; check opening dates before you go.'],
+['Idaho Falls Zoo','trip',43.4930,-112.0465,'$',2,null,null,[3,10],'Visit the animal habitats and family attractions at Tautphaus Park in Idaho Falls. Check current seasonal hours.'],
+['Island Park on Henrys Fork','water',44.4200,-111.3800,'Free',4,null,null,[5,10],'Enjoy the forests and river scenery around Island Park. Nearby access points offer fishing, floating, and picnicking; verify access and conditions first.']
 ].map((a,i)=>{const o={id:i,name:a[0],cat:a[1],lat:a[2],lng:a[3],cost:a[4],dur:a[5],days:a[6],hrs:a[7],season:a[8],note:a[9]};
  const R=Math.PI/180,dLa=(o.lat-C.lat)*R,dLn=(o.lng-C.lng)*R;
  const h=Math.sin(dLa/2)**2+Math.cos(C.lat*R)*Math.cos(o.lat*R)*Math.sin(dLn/2)**2;
@@ -535,7 +586,7 @@ function mins(mi,mode){const r=mi*1.3;
  return r/(mi<5?25:mi<30?45:55)*60+3}
 function fmt(m){m=Math.round(m);return m<60?m+' min':Math.floor(m/60)+' hr '+(m%60?m%60+' min':'')}
 function clock(h){const hh=Math.floor(h),mm=Math.round((h-hh)*60),ap=hh>=12?'pm':'am';return ((hh+11)%12+1)+(mm?':'+String(mm).padStart(2,'0'):'')+ap}
-const S={mode:'drive',cat:null,free:false,day:0,budget:3,sel:null};
+const S={mode:'drive',cat:null,free:false,day:0,budget:3,sel:null,detail:null};
 function nowBoise(){try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Boise',weekday:'short',hour:'numeric',minute:'numeric',hour12:false,month:'numeric'}).formatToParts(new Date());
  const g=t=>p.find(x=>x.type===t).value;return{day:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),h:(+g('hour')%24)+(+g('minute'))/60,mo:+g('month')}}catch(e){const d=new Date();return{day:d.getDay(),h:d.getHours()+d.getMinutes()/60,mo:d.getMonth()+1}}}
 const NOW=nowBoise();S.day=NOW.day;
@@ -557,16 +608,24 @@ function render(){
  const L=document.getElementById('list');
  if(!rows.length){L.innerHTML='<p class="empty">Nothing matches. Turn off a filter to see more.</p>'}
  else L.innerHTML=rows.map(card).join('');
+ const detail=document.getElementById('place-detail'),selected=S.detail===null?null:rows.find(r=>r.a.id===S.detail);
+ detail.hidden=!selected;if(selected){detail.innerHTML=placePage(selected);detail.style.top=document.getElementById('v-explore').scrollTop+'px'}
  drawMap(rows);summary(rows)}
-function card(r){const a=r.a,c=CATS[a.cat][1],title=esc(a.name),site='<a class="site-chip" href="'+PLACE_SITES[a.name]+'" target="_blank" rel="noopener">Website</a>';
+function card(r){const a=r.a,c=CATS[a.cat][1],title=esc(a.name);
   const why=!r.st.ok?r.st.t:(!r.fit?'Needs '+fmt(r.total)+' round trip with the visit':'');
-  const url='https://www.google.com/maps/dir/?api=1&origin='+C.lat+','+C.lng+'&destination='+a.lat+','+a.lng+'&travelmode=driving';
-  return '<article class="item'+(r.fit?'':' off')+(S.sel===a.id?' sel':'')+'" style="--c:'+c+'" data-id="'+a.id+'" id="i'+a.id+'">'+
-  photo(a)+'<div class="t">'+fmt(r.m)+'<small>'+MODES[S.mode].toLowerCase()+', '+(a.mi<10?a.mi.toFixed(1):Math.round(a.mi))+' mi</small>'+site+'</div>'+
+  return '<article class="item'+(r.fit?'':' off')+(S.sel===a.id?' sel':'')+'" style="--c:'+c+'" data-id="'+a.id+'" id="i'+a.id+'" role="button" tabindex="0" aria-label="View details for '+title+'">'+
+  photo(a)+'<div class="t">'+fmt(r.m)+'<small>'+MODES[S.mode].toLowerCase()+', '+(a.mi<10?a.mi.toFixed(1):Math.round(a.mi))+' mi</small></div>'+
   '<div><h2><span class="em" style="background:'+CATS[a.cat][2]+'">'+CATS[a.cat][3]+'</span>'+title+'</h2><p>'+esc(a.note)+'</p><div class="meta"><span><b>'+CATS[a.cat][0]+'</b></span><span>'+a.cost+'</span><span>Plan on '+a.dur+' hr there</span>'+
   '<span'+(r.st.now?' class="now"':'')+'>'+(r.st.now?'Open now, ':'')+r.st.t+'</span></div>'+
-  (why?'<div class="meta"><span>'+esc(why)+'</span></div>':'')+
-  '<div class="btns"><a class="go" href="'+url+'" target="_blank" rel="noopener">Get directions</a><button type="button" class="go sched" data-sched="'+a.id+'">Schedule activity</button></div></div></article>'}
+  (why?'<div class="meta"><span>'+esc(why)+'</span></div>':'')+'<span class="card-open">View details <b aria-hidden="true">↗</b></span></div></article>'}
+function placePage(r,mapContext){const a=r.a,c=CATS[a.cat][1],site=PLACE_SITES[a.name],directions='https://www.google.com/maps/dir/?api=1&origin='+C.lat+','+C.lng+'&destination='+a.lat+','+a.lng+'&travelmode=driving',back=mapContext?'<button type="button" class="detail-back" data-map-back><span aria-hidden="true">←</span> Back to map</button>':'<button type="button" class="detail-back" data-detail-back><span aria-hidden="true">←</span> Back to activities</button>';
+ return '<div class="detail-top">'+back+'<span class="detail-tag" style="--c:'+c+'">'+CATS[a.cat][3]+' '+CATS[a.cat][0]+'</span></div>'+photo(a)+
+  '<div class="detail-body"><div class="detail-heading"><div><span class="detail-eyebrow">YOUR NEXT REXBURG ADVENTURE</span><h2>'+esc(a.name)+'</h2></div><span class="detail-distance">'+fmt(r.m)+'<small>'+MODES[S.mode].toLowerCase()+' · '+(a.mi<10?a.mi.toFixed(1):Math.round(a.mi))+' mi</small></span></div>'+
+  '<p class="detail-description">'+esc(a.note)+'</p><div class="detail-facts"><div><span>EST. VISIT</span><b>'+a.dur+' hr</b></div><div><span>COST</span><b>'+esc(a.cost)+'</b></div><div><span>HOURS</span><b'+(r.st.now?' class="now"':'')+'>'+(r.st.now?'Open now · ':'')+esc(r.st.t)+'</b></div></div>'+
+  (r.st.ok&&r.fit?'<p class="detail-fit">✓ Fits your '+S.budget+' hr plan</p>':(!r.st.ok||!r.fit?'<p class="detail-fit detail-fit-muted">'+esc(!r.st.ok?r.st.t:'Plan on '+fmt(r.total)+' including travel')+'</p>':''))+
+  '<div class="detail-actions"><a class="detail-action detail-website" href="'+site+'" target="_blank" rel="noopener"><span aria-hidden="true">↗</span> Website</a><a class="detail-action detail-map" href="'+directions+'" target="_blank" rel="noopener"><span aria-hidden="true">➤</span> Directions</a><button class="detail-action detail-plan" type="button" data-detail-plan="'+a.id+'"><span aria-hidden="true">＋</span> Plan</button></div></div>'}
+function showMapDetail(r){S.sel=r.a.id;document.getElementById('sheet').innerHTML=placePage(r,true)}
+function resetMapDetail(){document.getElementById('sheet').innerHTML='<div class="map-hint"><span aria-hidden="true">⌖</span><h3>Pick a place to explore</h3><p>Hover over a map pin for a preview, then select it to see the full details here.</p></div>'}
 const ZOOMS={town:['Town',3],near:['Nearby',15],region:['Region',45],far:['Far',90]};
 S.zoom='region';S.tab='explore';S.rad=45;S.px=0;S.py=0;
 let LAST=[];
@@ -645,19 +704,20 @@ function drawMap(rows){
  L.marker([C.lat,C.lng],{title:'BYU-Idaho',icon:campusIcon}).bindPopup('<div class="map-popup"><strong>BYU-Idaho</strong><span>Starting point</span></div>').addTo(leafletLayer);
  rows.forEach(r=>{
   const a=r.a;
-  const directions='https://www.google.com/maps/dir/?api=1&origin='+C.lat+','+C.lng+'&destination='+a.lat+','+a.lng+'&travelmode=driving';
   const photo=PHOTOS[a.name] ? '<img src="'+PHOTOS[a.name]+'" alt="'+esc(a.name)+'">' : '';
-  const popup='<div class="map-popup">'+photo+'<strong>'+esc(a.name)+'</strong><div class="map-popup-actions"><a href="'+PLACE_SITES[a.name]+'" target="_blank" rel="noopener">Website</a><a href="'+directions+'" target="_blank" rel="noopener">Directions</a></div></div>';
+  const popup='<div class="map-popup">'+photo+'<strong>'+esc(a.name)+'</strong><div class="map-popup-actions"><button type="button" data-map-detail="'+a.id+'">View details</button></div></div>';
   const icon=L.divIcon({className:'map-marker-wrap',html:'<div class="map-pin" style="background:'+MAP_COLORS[a.cat]+'"><span>'+CATS[a.cat][3]+'</span></div>',iconSize:[38,46],iconAnchor:[19,46],popupAnchor:[0,-42]});
-  L.marker([a.lat,a.lng],{title:a.name,icon:icon}).bindPopup(popup).addTo(leafletLayer);
+  const marker=L.marker([a.lat,a.lng],{title:a.name,icon:icon}).bindPopup(popup).addTo(leafletLayer);
+  marker.on('mouseover',()=>marker.openPopup());
+  marker.on('click',()=>showMapDetail(r));
   bounds.push([a.lat,a.lng]);
  });
- leafletMap.fitBounds(bounds,{padding:[24,24],maxZoom:10});
+ if(!leafletMap._rexburgBoundsSet){leafletMap.fitBounds(bounds,{padding:[24,24],maxZoom:10});leafletMap._rexburgBoundsSet=true}
 }
 function summary(rows){document.getElementById('sum').innerHTML=rows.filter(r=>r.fit).length+' of '+rows.length+' fit your '+S.budget+' hr <span>by '+MODES[S.mode].toLowerCase()+' on '+DAYS[S.day]+'</span>'}
 function pick(id){S.sel=id;render()}
 const TABS=['explore','map','schedule','together','settings'];
-function setTab(t){S.tab=t;TABS.forEach(k=>{document.getElementById('v-'+k).hidden=k!==t});
+function setTab(t){S.tab=t;if(t!=='explore'){S.detail=null;document.getElementById('place-detail').hidden=true}TABS.forEach(k=>{document.getElementById('v-'+k).hidden=k!==t});
  if(t==='map')setTimeout(()=>{drawMap(LAST);if(leafletMap)leafletMap.invalidateSize()},0);
  document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));document.getElementById('v-'+t).scrollTop=0;if(t==='settings')showSet('menu')}
 function showSet(id){['menu','account','prefs','notif','about','help','logout'].forEach(k=>{document.getElementById('set-'+k).hidden=k!==id});document.getElementById('v-settings').scrollTop=0}
@@ -665,7 +725,7 @@ document.getElementById('v-settings').addEventListener('click',e=>{const o=e.tar
  if(o){document.getElementById('logout-status').textContent='';showSet(o.dataset.set)}else if(b)showSet('menu')});
 function chips(id,items,key){const el=document.getElementById(id);
  el.innerHTML=items.map(([k,l])=>'<button class="chip" data-k="'+k+'" aria-pressed="'+(S[key]===(k==='all'?null:k))+'">'+l+'</button>').join('');
- el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.k==='all'?null:b.dataset.k;if(key==='zoom'){S.px=0;S.py=0;S.rad=ZOOMS[S.zoom][1]}chips(id,items,key);render()}}
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.k==='all'?null:b.dataset.k;if(key==='zoom'){S.px=0;S.py=0;S.rad=ZOOMS[S.zoom][1];if(leafletMap){const levels={town:14,near:11,region:9,far:7};leafletMap.setView([C.lat,C.lng],levels[S.zoom],{animate:true,duration:.45})}}chips(id,items,key);render()}}
 chips('modes',[['walk','🚶 Walk'],['bike','🚲 Bike'],['drive','🚗 Drive']],'mode');
 chips('cats',[['all','Everything'],...Object.entries(CATS).map(([k,v])=>[k,v[3]+' '+v[0]])],'cat');
 document.getElementById('day').innerHTML=DAYS.map((d,i)=>'<option value="'+i+'"'+(i===S.day?' selected':'')+'>'+(i===NOW.day?'Today, ':'')+d+'</option>').join('');
@@ -674,8 +734,35 @@ document.getElementById('budget').oninput=e=>{S.budget=+e.target.value;render()}
 document.getElementById('free').onclick=e=>{S.free=!S.free;e.currentTarget.setAttribute('aria-pressed',S.free);render()};
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-sched]');if(!b)return;
  document.getElementById('sched-act').value=b.dataset.sched;document.getElementById('sched-status').textContent='';setTab('schedule')});
-document.getElementById('list').onclick=e=>{if(e.target.closest('a')||e.target.closest('button[data-sched]'))return;const it=e.target.closest('.item');if(it){S.sel=+it.dataset.id;render()}};
-document.getElementById('sheet').onclick=e=>{if(e.target.id==='tolist'){setTab('explore');const el=document.getElementById('i'+S.sel);if(el)el.scrollIntoView({block:'center'})}};
+const listEl=document.getElementById('list');
+function openPlace(it){
+ const view=document.getElementById('v-explore'),origin=it.getBoundingClientRect();
+ S.detailScroll=view.scrollTop;S.detail=+it.dataset.id;render();
+ const page=document.getElementById('place-detail');
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!page.animate)return;
+ requestAnimationFrame(()=>{
+  const target=page.getBoundingClientRect();if(!target.width||!target.height)return;
+  const dx=origin.left-target.left,dy=origin.top-target.top,sx=origin.width/target.width,sy=origin.height/target.height;
+  const motion=page.animate([
+   {transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',borderRadius:'24px',opacity:.88,boxShadow:'0 18px 45px #102f4f35'},
+   {transform:'translate(0,0) scale(1,1)',borderRadius:'0px',opacity:1,boxShadow:'0 0 0 transparent'}
+  ],{duration:560,easing:'cubic-bezier(.16,1,.3,1)'});
+  motion.onfinish=()=>motion.cancel();
+ });
+}
+listEl.onclick=e=>{const it=e.target.closest('.item');if(it)openPlace(it)};
+listEl.onkeydown=e=>{const it=e.target.closest('.item');if(it&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPlace(it)}};
+document.getElementById('place-detail').onclick=e=>{
+ if(e.target.closest('[data-detail-back]')){S.detail=null;render();requestAnimationFrame(()=>{document.getElementById('v-explore').scrollTop=S.detailScroll||0});return}
+ const planButton=e.target.closest('[data-detail-plan]');if(planButton){document.getElementById('sched-act').value=planButton.dataset.detailPlan;document.getElementById('sched-status').textContent='';S.detail=null;setTab('schedule')}
+};
+document.getElementById('sheet').onclick=e=>{
+ if(e.target.closest('[data-map-back]')){resetMapDetail();return}
+ const planButton=e.target.closest('[data-detail-plan]');if(planButton){document.getElementById('sched-act').value=planButton.dataset.detailPlan;document.getElementById('sched-status').textContent='';setTab('schedule');return}
+ if(e.target.id==='tolist'){setTab('explore');const el=document.getElementById('i'+S.sel);if(el)el.scrollIntoView({block:'center'});return}
+ const it=e.target.closest('.item');if(it){S.detailScroll=0;S.detail=+it.dataset.id;setTab('explore');render()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-map-detail]');if(!b)return;e.preventDefault();e.stopPropagation();const r=LAST.find(x=>x.a.id===+b.dataset.mapDetail);if(r)showMapDetail(r)},true);
 document.querySelector('.nav').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.tab)};
 chips('zoom',Object.entries(ZOOMS).map(([k,v])=>[k,v[0]]),'zoom');
 document.getElementById('map').onclick=e=>{if(MOVED){MOVED=false;return}const g=e.target.closest('g[data-id]');if(g)pick(+g.dataset.id)};
@@ -724,7 +811,10 @@ function drawPlans(){
  const el=document.getElementById('sched-list');
  el.innerHTML=PLANS.length?PLANS.map((p,i)=>'<div class="plan"><div><b>'+esc(A[p.act].name)+'</b><small>'+DAYS[p.day]+' at '+t12(p.time)+'</small></div><button data-i="'+i+'">Remove</button></div>').join(''):'<p class="empty" style="padding:12px">Nothing scheduled yet.</p>'}
 document.getElementById('sched-form').addEventListener('submit',e=>{e.preventDefault();
- PLANS.push({act:+document.getElementById('sched-act').value,day:+document.getElementById('sched-day').value,time:document.getElementById('sched-time').value});
+ const plan={act:+document.getElementById('sched-act').value,day:+document.getElementById('sched-day').value,time:document.getElementById('sched-time').value};
+ if(PLANS.some(p=>p.act===plan.act&&p.day===plan.day&&p.time===plan.time)){
+  document.getElementById('sched-status').textContent='That exact activity is already on your schedule.';return}
+ PLANS.push(plan);
  PLANS.sort((a,b)=>a.day-b.day||a.time.localeCompare(b.time));drawPlans();
  document.getElementById('sched-status').textContent='Added to your schedule.'});
 document.getElementById('sched-list').onclick=e=>{const b=e.target.closest('button[data-i]');if(b){PLANS.splice(+b.dataset.i,1);drawPlans()}};
@@ -770,6 +860,37 @@ viewToggle.onclick=()=>{
  viewToggle.textContent=browser?'Switch to app view':'Switch to browser view';
  if(browser&&S.tab==='map')setTimeout(()=>{if(leafletMap)leafletMap.invalidateSize()},0);
 };
+document.getElementById('hero-map').onclick=()=>setTab('map');
+const hero=document.querySelector('.home-hero');
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--pointer-x',((e.clientX-r.left)/r.width*100)+'%');hero.style.setProperty('--pointer-y',((e.clientY-r.top)/r.height*100)+'%')});
+hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--pointer-x','72%');hero.style.setProperty('--pointer-y','42%')});
+document.getElementById('list').addEventListener('pointermove',e=>{const card=e.target.closest('.item');if(!card)return;const r=card.getBoundingClientRect();card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
+const placeholderRotations={
+ 'q':['Temple','Porter Park','Flood Museum','Rapids','Beaver Dick','Menan Buttes','Teton Dam','Sand Dunes','Ririe','Heise','Kelly Canyon','Mesa Falls','Grand Targhee','Yellowstone','Nature Park','FatCats','Re-Escape','Neutral Zone','Indoor Golf','Hatchets','Museum of Idaho','ARTitorium','River Walk','Harriman','Bear World','Idaho Falls Zoo','Island Park','BYU-I Center'],
+ 'gt-name':['Study break squad','Sunday sunset walk','Teton day trip','Late night laughs','Rexburg adventure club','The weekend wanderers','Campus escape crew','Friends in the foothills','Snack run squad','The outdoor explorers','Sunset seekers','The spontaneous squad','Little adventure club','The after class crew','Teton bound','Good times group','The local legends','Fresh air friends','Rexburg road trippers','The fun committee','Weekend memory makers','The scenic route','Friends on the move','The happy campers'],
+ 'signup-name':['Enter your name','Alex Johnson','Taylor Morgan','Jordan Lee'],
+ 'signup-email':['you@example.com','alex@example.com','taylor@example.com'],
+ 'login-email':['you@example.com','alex@example.com','taylor@example.com']
+};
+function rotatePlaceholder(el,phrases){
+ const fallback=el.getAttribute('placeholder')||phrases[0],reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduced){el.placeholder=phrases[0];return}
+ let phrase=0,pos=0,deleting=false,timer=0,stopped=false;
+ const tick=()=>{
+  if(stopped||document.activeElement===el||el.value)return;
+  const word=phrases[phrase];
+  pos+=deleting?-1:1;el.placeholder=word.slice(0,pos)+(pos<word.length?'▏':'');
+  if(!deleting&&pos>=word.length){deleting=true;timer=setTimeout(tick,1250);return}
+  if(deleting&&pos<=0){deleting=false;phrase=(phrase+1+Math.floor(Math.random()*(phrases.length-1)))%phrases.length;timer=setTimeout(tick,260);return}
+  timer=setTimeout(tick,deleting?38:78);
+ };
+ const start=()=>{stopped=false;clearTimeout(timer);if(!el.value){pos=0;deleting=false;timer=setTimeout(tick,350)}};
+ el.addEventListener('focus',()=>{stopped=true;clearTimeout(timer);el.placeholder=fallback});
+ el.addEventListener('input',()=>{if(el.value){stopped=true;clearTimeout(timer)}});
+ el.addEventListener('blur',start);
+ start();
+}
+Object.entries(placeholderRotations).forEach(([id,phrases])=>{const el=document.getElementById(id);if(el)rotatePlaceholder(el,phrases)});
 render();
 </script>
 </body>
