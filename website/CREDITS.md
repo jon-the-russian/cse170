@@ -26,3 +26,21 @@ The destination cards use downloaded photographs from the following source pages
 - `upper-mesa-falls.jpg` — [Matador Network: Upper Mesa Falls](https://matadornetwork.com/trips/8-incredible-landscapes-define-idaho/)
 - `grand-targhee.jpg` — [Wyoming tourism: Grand Targhee](https://travelwyoming.com/blog/stories/post/wyoming-skiing-ski-areas-to-escape-this-winter/)
 - `yellowstone-west-entrance.jpg` — [National Park Service: West Entrance Station](https://www.nps.gov/places/000/west-entrance-station.htm)
+
+## Additional activity photos
+
+These newer destination photos are loaded from their source image hosts:
+
+- Rexburg Nature Park — [BringFido](https://www.bringfido.com/attraction/14695)
+- FatCats Rexburg — [MapQuest photo gallery](https://www.mapquest.com/us/idaho/fatcats-rexburg-23702843)
+- Rexburg Re-Escape — [Tripadvisor photo gallery](https://www.tripadvisor.com/Attraction_Review-g35583-d13901160-Reviews-Rexburg_Re_Escape-Rexburg_Idaho.html)
+- The Neutral Zone Ice Rink — [BYU-Idaho Scroll](https://byuiscroll.org/neutral-zone-ice-rink-opens-in-rexburg-under-public-private-partnership/)
+- Links Indoor Golf — [East Idaho News video](https://www.youtube.com/watch?v=yk7joy2XHwI)
+- Heber Hatchets — [Rexburg activities photo](https://linzilivingston.wixsite.com/thingstodoinrexurgid/post/activities-in-and-around-rexburg-idaho)
+- Museum of Idaho — [Way Out West exhibit project](https://www.triviuminteractive.com/project/way-out-west)
+- ARTitorium on Broadway — [ARTitorium](https://www.artitoriumonbroadway.org/climber-proposal/)
+- Idaho Falls River Walk — [City of Idaho Falls](https://www.idahofallsidaho.gov/Facilities/Facility/Details/River-Walk-69)
+- Harriman State Park — [Idaho Wildlife Federation](https://idahowildlife.org/blog/bill-will-make-parks-rec-director-political-appointee-forfeit-harriman-state-park)
+- Yellowstone Bear World — [Visit Idaho](https://visitidaho.org/things-to-do/wildlife-parks-zoos/yellowstone-bear-world/)
+- Idaho Falls Zoo — [Tautphaus Park photo](https://mindtrip.ai/attraction/idaho-falls/tautphaus-park/at-bBJK4RHg)
+- Island Park and Henrys Fork — [Henry's Fork RV Park](https://henrysforkrvpark.com/)
