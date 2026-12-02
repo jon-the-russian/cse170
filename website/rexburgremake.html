@@ -91,8 +91,14 @@ input[type=range]{flex:1;min-width:120px;height:36px;accent-color:var(--ember)}
 .map-popup-actions{display:flex;gap:6px;flex-wrap:wrap}
 .map-popup-actions a{display:inline-block;padding:7px 9px;border-radius:999px;background:#374151;color:#fff;text-decoration:none;font-size:.78rem;font-weight:800}
 .map-popup-actions a:hover,.map-popup-actions a:focus-visible{background:#C4662D}
-.map-legend{position:absolute;z-index:500;right:14px;top:14px;width:178px;padding:12px 14px;border:1px solid rgba(255,255,255,.8);border-radius:18px;background:rgba(255,255,255,.92);box-shadow:0 8px 22px rgba(17,24,39,.18);color:#111827}
-.map-legend h3{margin:0 0 8px;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:#5B6472}
+.map-legend{position:absolute;z-index:500;right:14px;top:14px;padding:12px 14px;border:1px solid rgba(255,255,255,.8);border-radius:18px;background:rgba(255,255,255,.92);box-shadow:0 8px 22px rgba(17,24,39,.18);color:#111827}
+.map-legend[open]{width:178px}
+.map-legend summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#5B6472}
+.map-legend summary::-webkit-details-marker{display:none}
+.map-legend summary::after{content:'▾';font-size:1rem;line-height:1}
+.map-legend[open] summary::after{content:'▴'}
+.map-legend summary:focus-visible{outline:2px solid #197c81;outline-offset:4px;border-radius:2px}
+.map-legend[open] summary{margin-bottom:8px}
 .map-legend-list{display:grid;gap:7px}
 .map-legend-item{display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700}
 .map-legend-dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(17,24,39,.25)}
@@ -517,7 +523,6 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
 .map-popup{text-align:center}
 .map-popup strong{text-align:center}
 .map-popup-actions{justify-content:center}
-.map-legend h3{text-align:center}
 .sheet .detail-top{margin:-16px -16px 12px;padding:10px 12px}
 .sheet .ph{height:142px;margin:8px 0;border-radius:15px}
 .sheet .detail-body{width:100%;padding:12px 0}
@@ -602,7 +607,7 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
 
   <div class="view" id="v-map" hidden>
     <div class="zoom"><div id="zoom" class="scroll"></div></div>
-    <div class="mapbox"><div id="real-map" role="application" aria-label="Interactive map of activities around Rexburg"></div><div class="map-legend" aria-label="Map categories"><h3>Map key</h3><div class="map-legend-list"><div class="map-legend-item"><span class="map-legend-dot" style="background:#2F855A"></span>Outdoors</div><div class="map-legend-item"><span class="map-legend-dot" style="background:#1479A8"></span>Water</div><div class="map-legend-item"><span class="map-legend-dot" style="background:#4C5D9B"></span>Winter</div><div class="map-legend-item"><span class="map-legend-dot" style="background:#C4662D"></span>Town and campus</div><div class="map-legend-item"><span class="map-legend-dot" style="background:#8B5E34"></span>Day trips</div></div></div><svg id="map" viewBox="0 0 520 560" aria-hidden="true"></svg><button type="button" class="recenter" id="recenter" hidden>Recenter</button><div class="zbtns"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div></div>
+    <div class="mapbox"><div id="real-map" role="application" aria-label="Interactive map of activities around Rexburg"></div><details class="map-legend" open><summary>Map key</summary><div class="map-legend-list"><div class="map-legend-item"><span class="map-legend-dot" style="background:#2F855A"></span>Outdoors</div><div class="map-legend-item"><span class="map-legend-dot" style="background:#1479A8"></span>Water</div><div class="map-legend-item"><span class="map-legend-dot" style="background:#4C5D9B"></span>Winter</div><div class="map-legend-item"><span class="map-legend-dot" style="background:#C4662D"></span>Town and campus</div><div class="map-legend-item"><span class="map-legend-dot" style="background:#8B5E34"></span>Day trips</div></div></details><svg id="map" viewBox="0 0 520 560" aria-hidden="true"></svg><button type="button" class="recenter" id="recenter" hidden>Recenter</button><div class="zbtns"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div></div>
     <div class="sheet" id="sheet"><div class="map-hint"><span aria-hidden="true">⌖</span><h3>Pick a place to explore</h3><p>Hover over a map pin for a preview, then select it to see the full details here.</p></div></div>
   </div>
 
