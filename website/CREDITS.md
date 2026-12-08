@@ -26,6 +26,7 @@ The destination cards use downloaded photographs from the following source pages
 - `upper-mesa-falls.jpg` — [Matador Network: Upper Mesa Falls](https://matadornetwork.com/trips/8-incredible-landscapes-define-idaho/)
 - `grand-targhee.jpg` — [Wyoming tourism: Grand Targhee](https://travelwyoming.com/blog/stories/post/wyoming-skiing-ski-areas-to-escape-this-winter/)
 - `yellowstone-west-entrance.jpg` — [National Park Service: West Entrance Station](https://www.nps.gov/places/000/west-entrance-station.htm)
+- `neutral-zone-ice-rink.jpg` — [Local News 8: The Neutral Zone grand opening](https://localnews8.com/news/2026/02/16/chasing-olympic-dreams-new-neutral-zone-ice-rink-hosts-grand-opening-in-rexburg/)
 
 ## Additional activity photos
 
@@ -34,7 +35,6 @@ These newer destination photos are loaded from their source image hosts:
 - Rexburg Nature Park — [BringFido](https://www.bringfido.com/attraction/14695)
 - FatCats Rexburg — [MapQuest photo gallery](https://www.mapquest.com/us/idaho/fatcats-rexburg-23702843)
 - Rexburg Re-Escape — [Tripadvisor photo gallery](https://www.tripadvisor.com/Attraction_Review-g35583-d13901160-Reviews-Rexburg_Re_Escape-Rexburg_Idaho.html)
-- The Neutral Zone Ice Rink — [BYU-Idaho Scroll](https://byuiscroll.org/neutral-zone-ice-rink-opens-in-rexburg-under-public-private-partnership/)
 - Links Indoor Golf — [East Idaho News video](https://www.youtube.com/watch?v=yk7joy2XHwI)
 - Heber Hatchets — [Rexburg activities photo](https://linzilivingston.wixsite.com/thingstodoinrexurgid/post/activities-in-and-around-rexburg-idaho)
 - Museum of Idaho — [Way Out West exhibit project](https://www.triviuminteractive.com/project/way-out-west)
